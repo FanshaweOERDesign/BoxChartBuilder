@@ -1,0 +1,37 @@
+name: Live smoke
+
+on:
+  workflow_call:
+    inputs:
+      base_url:
+        description: Deployed site URL to check
+        type: string
+        required: false
+        default: https://fanshaweoerdesign.github.io/BoxChartBuilder/
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout application
+        uses: actions/checkout@v4
+
+      - name: Run live smoke tests
+        uses: cypress-io/github-action@v7.4.4
+        with:
+          command: npm run test:live
+        env:
+          CYPRESS_BASE_URL: ${{ inputs.base_url || 'https://fanshaweoerdesign.github.io/BoxChartBuilder/' }}
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-smoke-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore

@@ -12,6 +12,7 @@
     "start": "serve .",
     "start:test": "serve -l 3000",
     "test": "cypress run",
+    "test:live": "cypress run --config-file cypress.live.config.js",
     "test:open": "cypress open"
   },
   "repository": {
