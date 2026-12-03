@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout application
         uses: actions/checkout@v4
+        with:
+          repository: FanshaweOERDesign/BoxChartBuilder
+          ref: main
 
       - name: Run live smoke tests
         uses: cypress-io/github-action@v7.4.4
